@@ -56,6 +56,11 @@ class DaftarMentor extends Component
             $query->orderByDesc('ulasan_diterima_avg_rating');
         } elseif ($this->urutan === 'terbanyak_dipilih') {
             $query->orderByDesc('murid_aktif_count');
+        } elseif ($this->urutan === 'kuota_tersedia') {
+            $query->orderByRaw(
+                '(COALESCE((SELECT kuota_maks FROM profil_mentor WHERE profil_mentor.user_id = users.id LIMIT 1), 5) - (SELECT COUNT(*) FROM pengajuan_mentor WHERE pengajuan_mentor.mentor_id = users.id AND pengajuan_mentor.status = ?)) DESC',
+                ['aktif']
+            );
         }
 
         $mentors = $query->paginate(12);

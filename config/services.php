@@ -37,6 +37,11 @@ return [
 
     'gemini' => [
         'key' => env('GEMINI_API_KEY'),
+        'models' => array_values(array_filter(array_map('trim', explode(',', env(
+            'GEMINI_MODELS',
+            'gemini-3.1-flash-lite,gemini-3.5-flash-lite,gemini-flash-lite-latest,gemini-3.5-flash,gemini-3.8-flash'
+        ))))),
+        'timeout' => (int) env('GEMINI_TIMEOUT', 12),
     ],
 
 ];

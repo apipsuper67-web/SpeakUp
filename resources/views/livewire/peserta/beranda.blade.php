@@ -26,13 +26,40 @@
                 <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>
             </div>
             <div>
-                <span class="text-[11px] font-bold uppercase tracking-wider text-[#6D62E8]">Target Minggu Ini</span>
+                <div class="flex items-center gap-2">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-[#6D62E8]">Target Minggu Ini</span>
+                    <button type="button" wire:click="$toggle('editTarget')" class="text-[11px] font-bold text-[#5E52E5] underline hover:text-[#3D33B8]">
+                        {{ $editTarget ? 'Batal' : 'Ubah Target' }}
+                    </button>
+                </div>
                 <h2 class="text-xl sm:text-2xl font-extrabold text-[#2D3142] mt-0.5">
                     {{ $latihanMingguIni }} dari {{ $target->jumlah_sesi }} Sesi Latihan
                 </h2>
                 <p class="text-xs text-[#5E6680] mt-1">
                     {{ $persentase >= 100 ? 'Luar biasa! Target minggu ini sudah tercapai.' : 'Tersisa ' . max(0, $target->jumlah_sesi - $latihanMingguIni) . ' sesi lagi untuk mencapai target mingguan.' }}
                 </p>
+
+                @if($editTarget)
+                    <form wire:submit="simpanTargetMingguan" class="mt-3 flex flex-wrap items-center gap-2">
+                        <label for="targetSesiInput" class="text-xs font-bold text-[#2D3142]">Target sesi (1–14):</label>
+                        <input
+                            id="targetSesiInput"
+                            type="number"
+                            min="1"
+                            max="14"
+                            wire:model="targetSesiInput"
+                            class="w-20 px-3 py-1.5 text-xs font-bold text-center rounded-xl border border-purple-200 bg-white"
+                        >
+                        <button type="submit" class="px-3.5 py-1.5 clay-btn clay-btn-primary text-xs">
+                            Simpan
+                        </button>
+                        @error('targetSesiInput')
+                            <span class="w-full text-[11px] text-red-600 font-semibold">{{ $message }}</span>
+                        @enderror
+                    </form>
+                @elseif($pesanTarget)
+                    <p class="text-[11px] font-bold text-emerald-700 mt-1.5">✓ {{ $pesanTarget }}</p>
+                @endif
             </div>
         </div>
 
@@ -169,9 +196,9 @@
                                     @endif
                                 </div>
                                 <div class="min-w-0">
-                                    <h4 class="text-sm font-bold text-[#2D3142] truncate group-hover:text-[#7E74F1] transition">{{ $lat->materi->judul }}</h4>
+                                    <h4 class="text-sm font-bold text-[#2D3142] truncate group-hover:text-[#7E74F1] transition">{{ $lat->materi?->judul ?? 'Materi Dihapus' }}</h4>
                                     <p class="text-xs text-[#7B839E] mt-0.5">
-                                        {{ $lat->durasi_detik }}d &bull; {{ $lat->materi->topik ?? 'Umum' }} &bull; {{ $lat->created_at->diffForHumans() }}
+                                        {{ $lat->durasi_detik }}d &bull; {{ $lat->materi?->topik ?? 'Umum' }} &bull; {{ $lat->created_at->diffForHumans() }}
                                     </p>
                                 </div>
                             </div>

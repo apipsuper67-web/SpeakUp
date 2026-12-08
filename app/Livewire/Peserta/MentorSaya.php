@@ -11,6 +11,20 @@ class MentorSaya extends Component
 {
     use WithPagination;
 
+    public ?string $pesanSukses = null;
+
+    public function batalkanPengajuan(int $pengajuanId): void
+    {
+        $deleted = PengajuanMentor::where('id', $pengajuanId)
+            ->where('peserta_id', Auth::id())
+            ->where('status', 'pending')
+            ->delete();
+
+        if ($deleted) {
+            $this->pesanSukses = 'Pengajuan bimbingan berhasil dibatalkan.';
+        }
+    }
+
     public function render()
     {
         $pengajuanList = PengajuanMentor::where('peserta_id', Auth::id())

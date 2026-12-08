@@ -38,7 +38,7 @@ class Latihan extends Model
 
     public function materi(): BelongsTo
     {
-        return $this->belongsTo(Materi::class, 'materi_id');
+        return $this->belongsTo(Materi::class, 'materi_id')->withTrashed();
     }
 
     public function feedback(): HasMany

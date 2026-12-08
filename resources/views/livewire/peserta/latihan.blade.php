@@ -28,8 +28,8 @@
     <div class="glass-card rounded-3xl p-8 border border-white text-center space-y-6">
         
         <!-- Big Digital Timer (Claymorphism Lavender Pill) -->
-        <div class="inline-block px-12 py-6 clay-lavender">
-            <div class="text-5xl sm:text-7xl font-mono font-black tracking-widest text-[#5E52E5]" x-text="formatWaktu(detik)">
+        <div class="inline-block px-6 sm:px-12 py-5 sm:py-6 clay-lavender">
+            <div class="text-4xl sm:text-7xl font-mono font-black tracking-widest text-[#5E52E5]" x-text="formatWaktu(detik)">
                 00:00
             </div>
             <div class="text-[11px] uppercase font-bold tracking-widest text-[#6A728A] mt-1">
@@ -82,9 +82,13 @@
             </button>
         </div>
 
-        <div x-show="isBerjalan" x-cloak class="flex items-center justify-center space-x-2 text-xs font-bold text-red-600">
+        <div x-show="isBerjalan && isRecordingAudio" x-cloak class="flex items-center justify-center space-x-2 text-xs font-bold text-red-600">
             <span class="w-3 h-3 rounded-full bg-red-600 animate-ping"></span>
             <span>Merekam audio langsung & mentranskrip suara... Berbicaralah dengan jelas.</span>
+        </div>
+        <div x-show="isBerjalan && !isRecordingAudio" x-cloak class="flex items-center justify-center space-x-2 text-xs font-bold text-amber-700">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+            <span>Timer berjalan (mode teks manual — mikrofon tidak aktif).</span>
         </div>
 
         <!-- Audio Player Preview setelah selesai rekam -->
@@ -151,6 +155,7 @@ function latihanKomponen() {
         detik: 0,
         intervalId: null,
         isBerjalan: false,
+        isRecordingAudio: false,
         isSubmitting: false,
         speechSupported: false,
         recognition: null,
@@ -159,6 +164,7 @@ function latihanKomponen() {
         audioChunks: [],
         audioBlob: null,
         audioUrl: null,
+        stopRecorderPromise: null,
         uploadPromise: null,
         micError: null,
         sumberLive: 'teks',
@@ -214,7 +220,12 @@ function latihanKomponen() {
                             this.audioChunks.push(event.data);
                         }
                     };
+                    let resolveStop;
+                    this.stopRecorderPromise = new Promise((resolve) => {
+                        resolveStop = resolve;
+                    });
                     this.mediaRecorder.onstop = () => {
+                        this.isRecordingAudio = false;
                         if (this.audioUrl) {
                             URL.revokeObjectURL(this.audioUrl);
                         }
@@ -228,9 +239,13 @@ function latihanKomponen() {
                                 resolve(false);
                             });
                         });
+                        if (resolveStop) resolveStop();
                     };
                     this.mediaRecorder.start();
+                    this.isRecordingAudio = true;
                 } catch (err) {
+                    this.isRecordingAudio = false;
+                    this.stopRecorderPromise = null;
                     this.micError = 'Izin mikrofon ditolak browser. Aktifkan izin mikrofon atau ketik transkrip secara manual.';
                 }
             }
@@ -238,6 +253,7 @@ function latihanKomponen() {
 
         berhentiLatihan() {
             this.isBerjalan = false;
+            this.isRecordingAudio = false;
             if (this.intervalId) {
                 clearInterval(this.intervalId);
                 this.intervalId = null;
@@ -268,6 +284,7 @@ function latihanKomponen() {
             this.audioChunks = [];
             this.audioBlob = null;
             this.audioUrl = null;
+            this.stopRecorderPromise = null;
             this.uploadPromise = null;
         },
 
@@ -278,8 +295,11 @@ function latihanKomponen() {
             try {
                 if (this.isBerjalan) {
                     this.berhentiLatihan();
-                    // Beri waktu 1 tick agar onstop membuat uploadPromise
-                    await new Promise((r) => setTimeout(r, 100));
+                }
+
+                if (this.stopRecorderPromise) {
+                    await this.stopRecorderPromise;
+                    this.stopRecorderPromise = null;
                 }
 
                 if (this.uploadPromise) {

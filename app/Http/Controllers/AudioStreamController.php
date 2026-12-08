@@ -11,7 +11,7 @@ class AudioStreamController extends Controller
 {
     public function show(Latihan $latihan): BinaryFileResponse
     {
-        $latihan->loadMissing('materi');
+        $latihan->loadMissing(['materi' => fn ($q) => $q->withTrashed()]);
         $userId = Auth::id();
 
         $isOwner = $latihan->peserta_id === $userId;

@@ -10,6 +10,50 @@ use Illuminate\Support\Facades\Auth;
 
 class Beranda extends Component
 {
+    public int $targetSesiInput = 3;
+    public bool $editTarget = false;
+    public ?string $pesanTarget = null;
+
+    public function mount(): void
+    {
+        $startOfWeek = now()->startOfWeek();
+        $target = TargetMingguan::where('peserta_id', Auth::id())
+            ->whereDate('minggu_mulai', $startOfWeek->toDateString())
+            ->first();
+
+        if ($target) {
+            $this->targetSesiInput = (int) $target->jumlah_sesi;
+        }
+    }
+
+    public function simpanTargetMingguan(): void
+    {
+        $this->validate([
+            'targetSesiInput' => ['required', 'integer', 'min:1', 'max:14'],
+        ], [
+            'targetSesiInput.min' => 'Target minimal 1 sesi per minggu.',
+            'targetSesiInput.max' => 'Target maksimal 14 sesi per minggu.',
+        ]);
+
+        $startOfWeek = now()->startOfWeek();
+        $target = TargetMingguan::where('peserta_id', Auth::id())
+            ->whereDate('minggu_mulai', $startOfWeek->toDateString())
+            ->first();
+
+        if ($target) {
+            $target->update(['jumlah_sesi' => $this->targetSesiInput]);
+        } else {
+            TargetMingguan::create([
+                'peserta_id' => Auth::id(),
+                'minggu_mulai' => $startOfWeek->toDateString(),
+                'jumlah_sesi' => $this->targetSesiInput,
+            ]);
+        }
+
+        $this->editTarget = false;
+        $this->pesanTarget = 'Target latihan mingguan diperbarui menjadi ' . $this->targetSesiInput . ' sesi.';
+    }
+
     public function render()
     {
         $user = Auth::user();

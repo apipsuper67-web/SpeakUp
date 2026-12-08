@@ -1,7 +1,7 @@
 <div class="max-w-4xl mx-auto space-y-6">
     <div>
         <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Pengaturan Profil, QRIS & Layanan VIP</h1>
-        <p class="text-sm text-slate-500">Sesuaikan informasi diri, unggah QRIS pembayaran instan, dan atur tarif sesi mentoring privat tatap muka via Zoom.</p>
+        <p class="text-sm text-slate-500">Sesuaikan informasi diri, unggah QRIS pembayaran, dan atur tarif sesi mentoring privat tatap muka via Zoom.</p>
     </div>
 
     @if($pesanSukses)
@@ -143,7 +143,7 @@
                         <span>QRIS Pembayaran Langsung & Mentoring VIP Tatap Muka (Zoom)</span>
                     </div>
                     <p class="text-xs text-amber-800 mt-1">
-                        Unggah gambar kode QRIS Anda (Gopay/OVO/Dana/BCA/ShopeePay/Bank). Peserta VIP yang ingin tatap muka bisa langsung memindai QRIS ini dan otomatis terdaftar sebagai murid VIP setelah menyelesaikan pembayaran.
+                        Unggah gambar kode QRIS Anda (Gopay/OVO/Dana/BCA/ShopeePay/Bank) serta tautan ruang meeting. Peserta VIP yang memindai QRIS dan mengunggah bukti transfer akan masuk ke menu Kelola Sesi VIP untuk Anda verifikasi sebelum tautan Zoom diaktifkan.
                     </p>
                 </div>
 
@@ -218,7 +218,7 @@
                         placeholder="Contoh: https://zoom.us/j/123456789 atau https://meet.google.com/xyz-abcd" 
                         class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white/80 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
                     >
-                    <span class="text-[11px] text-slate-400 mt-0.5 block">Tautan ini otomatis dapat langsung dibuka murid VIP di layar mereka setelah konfirmasi bayar.</span>
+                    <span class="text-[11px] text-slate-400 mt-0.5 block">Wajib menggunakan domain resmi Zoom, Google Meet, atau Microsoft Teams. Tautan ini dibagikan ke murid VIP setelah Anda mengonfirmasi bukti transfer.</span>
                     @error('linkZoomVip') <span class="text-xs text-red-500 mt-1 block">{{ $message }}</span> @enderror
                 </div>
             </div>

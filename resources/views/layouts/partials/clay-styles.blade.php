@@ -194,7 +194,6 @@
        ============================================================ */
     .clay-btn,
     a[class*="rounded-xl"],
-    a[class*="rounded-2xl"],
     button[class*="rounded-xl"],
     button[class*="rounded-2xl"] {
         transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
@@ -205,18 +204,22 @@
 
     .clay-btn:not(:disabled):hover,
     a[class*="rounded-xl"]:hover,
-    a[class*="rounded-2xl"]:hover,
     button[class*="rounded-xl"]:not(:disabled):hover,
     button[class*="rounded-2xl"]:not(:disabled):hover {
-        transform: translateY(-2px) scale(1.035);
+        transform: translateY(-2px) scale(1.03);
     }
 
     .clay-btn:not(:disabled):active,
     a[class*="rounded-xl"]:active,
-    a[class*="rounded-2xl"]:active,
     button[class*="rounded-xl"]:not(:disabled):active,
     button[class*="rounded-2xl"]:not(:disabled):active {
         transform: translateY(1px) scale(0.96);
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+        outline: 2.5px solid #7E74F1;
+        outline-offset: 2px;
     }
 
     .clay-btn {

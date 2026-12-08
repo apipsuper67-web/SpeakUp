@@ -28,7 +28,7 @@
                     <label class="cursor-pointer p-4 flex flex-col items-center justify-center text-center transition {{ $role === 'mentor' ? 'clay-lavender text-[#5E52E5] scale-[1.02]' : 'clay-card-sm text-[#6A728A]' }}">
                         <input type="radio" wire:model.live="role" value="mentor" class="sr-only">
                         <div class="w-11 h-11 clay-icon {{ $role === 'mentor' ? 'clay-icon-lavender' : 'clay-icon-white' }} mb-2">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342"/></svg>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5m.75-9l3-3 2.148 2.148A12.061 12.061 0 0116.5 7.605"/></svg>
                         </div>
                         <span class="text-xs font-extrabold">Mentor</span>
                         <span class="text-[10px] text-[#7B839E] mt-0.5">Ingin membimbing</span>
@@ -76,7 +76,7 @@
                     type="password" 
                     id="password" 
                     wire:model="password" 
-                    placeholder="Minimal 6 karakter" 
+                    placeholder="Minimal 8 karakter" 
                     class="w-full px-4 py-3 text-sm @error('password') ring-2 ring-red-400 @enderror"
                 >
                 @error('password')

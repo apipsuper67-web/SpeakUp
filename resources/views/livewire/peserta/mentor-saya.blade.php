@@ -9,6 +9,13 @@
         </a>
     </div>
 
+    @if($pesanSukses)
+        <div class="p-4 rounded-2xl bg-green-50 border border-green-200 text-green-800 text-sm flex items-center justify-between">
+            <span>✓ {{ $pesanSukses }}</span>
+            <button type="button" wire:click="$set('pesanSukses', null)" class="text-green-600 hover:text-green-800 font-bold">&times;</button>
+        </div>
+    @endif
+
     @if($pengajuanList->isEmpty())
         <div class="glass-card p-12 rounded-3xl text-center">
             <span class="text-4xl">📋</span>
@@ -60,9 +67,21 @@
                             <a href="{{ route('peserta.daftar-materi') }}" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow transition">
                                 Lihat Materi &rarr;
                             </a>
-                        @else
+                        @elseif($pengajuan->status === 'pending')
+                            <button
+                                type="button"
+                                wire:click="batalkanPengajuan({{ $pengajuan->id }})"
+                                wire:confirm="Batalkan pengajuan bimbingan ke mentor {{ $pengajuan->mentor->nama }}?"
+                                class="px-4 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 font-bold text-xs transition"
+                            >
+                                Batalkan Pengajuan
+                            </button>
                             <a href="{{ route('peserta.detail-mentor', $pengajuan->mentor_id) }}" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">
                                 Detail Mentor
+                            </a>
+                        @else
+                            <a href="{{ route('peserta.detail-mentor', $pengajuan->mentor_id) }}" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">
+                                {{ $pengajuan->status === 'ditolak' ? 'Ajukan Ulang' : 'Detail Mentor' }}
                             </a>
                         @endif
                     </div>

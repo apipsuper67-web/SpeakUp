@@ -28,6 +28,10 @@ class KelolaVip extends Component
             DB::transaction(function () use ($id, $mentorId) {
                 $profil = ProfilMentor::where('user_id', $mentorId)->lockForUpdate()->firstOrFail();
 
+                if (empty($profil->link_zoom_vip)) {
+                    throw new \DomainException('Tautan ruang meeting (Zoom/Google Meet) belum diatur. Silakan lengkapi di halaman Profil Mentor terlebih dahulu.');
+                }
+
                 $sesi = SesiVip::where('id', $id)
                     ->where('mentor_id', $mentorId)
                     ->where('status', 'menunggu_konfirmasi')
@@ -36,7 +40,7 @@ class KelolaVip extends Component
 
                 $sesi->update([
                     'status' => 'terkonfirmasi',
-                    'link_meeting' => $profil->link_zoom_vip ?: 'https://zoom.us/j/speakup-live',
+                    'link_meeting' => $profil->link_zoom_vip,
                 ]);
 
                 // Aktifkan akses materi untuk peserta VIP bila kuota masih tersedia atau sudah aktif
@@ -60,6 +64,8 @@ class KelolaVip extends Component
             });
 
             $this->pesanSukses = 'Sesi tatap muka VIP berhasil dikonfirmasi dan tautan Zoom telah diaktifkan untuk peserta!';
+        } catch (\DomainException $e) {
+            $this->pesanError = $e->getMessage();
         } catch (ModelNotFoundException) {
             $this->pesanError = 'Sesi VIP tidak ditemukan atau sudah diproses sebelumnya.';
         }

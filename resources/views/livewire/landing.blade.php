@@ -207,7 +207,7 @@
                             </div>
 
                             <!-- Floating Clay Badge (Bottom Left) -->
-                            <div class="absolute -bottom-5 -left-4 clay-card-sm px-4 py-3 flex items-center space-x-3">
+                            <div class="absolute -bottom-5 left-2 sm:-left-4 clay-card-sm px-4 py-3 flex items-center space-x-3">
                                 <div class="w-10 h-10 clay-icon clay-icon-lavender">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z"/></svg>
                                 </div>
@@ -218,7 +218,7 @@
                             </div>
 
                             <!-- Floating Clay Score Badge (Bottom Right, no overlap with header!) -->
-                            <div class="absolute -top-4 -right-4 clay-card-sm px-4 py-2.5 flex items-center space-x-2.5">
+                            <div class="absolute -top-4 right-2 sm:-right-4 clay-card-sm px-4 py-2.5 flex items-center space-x-2.5">
                                 <div class="w-8 h-8 clay-icon clay-icon-lavender">
                                     <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                                 </div>
@@ -327,8 +327,8 @@
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="clay-lavender p-10 sm:p-14 text-center relative overflow-hidden">
                 <h3 class="text-3xl sm:text-4xl font-extrabold text-[#2D3142] mb-4">Siap Berbicara di Hadapan Ratusan Orang?</h3>
-                <p class="text-[#5C647E] text-sm sm:text-base max-w-xl mx-auto mb-8">
-                    Bergabunglah sekarang bersama peserta lainnya dan temukan mentor public speaking terbaik Anda hari ini.
+                <p class="text-[#2D3142] font-bold text-sm sm:text-base max-w-xl mx-auto mb-8">
+                    <span class="font-extrabold text-[#5E52E5]">GABUNG SEKARANG !!!</span> bersama peserta lainnya dan temukan mentor public speaking terbaik Anda hari ini.
                 </p>
                 <div class="flex flex-col sm:flex-row items-center justify-center space-y-3 sm:space-y-0 sm:space-x-4">
                     <a href="{{ route('register') }}" class="px-8 py-4 clay-btn clay-btn-primary text-sm">

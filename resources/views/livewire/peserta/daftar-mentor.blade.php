@@ -19,6 +19,7 @@
             <select wire:model.live="urutan" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-purple-500">
                 <option value="rating_tertinggi">Rating Tertinggi</option>
                 <option value="terbanyak_dipilih">Terbanyak Dipilih</option>
+                <option value="kuota_tersedia">Kuota Tersedia Terbanyak</option>
             </select>
         </div>
     </div>

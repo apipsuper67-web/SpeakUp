@@ -10,6 +10,23 @@ use Illuminate\Support\Facades\Auth;
 
 class MuridAktif extends Component
 {
+    public ?string $pesanSukses = null;
+
+    public function selesaikanBimbingan(int $pengajuanId): void
+    {
+        $pengajuan = PengajuanMentor::where('id', $pengajuanId)
+            ->where('mentor_id', Auth::id())
+            ->where('status', 'aktif')
+            ->first();
+
+        if (! $pengajuan) {
+            return;
+        }
+
+        $pengajuan->update(['status' => 'selesai']);
+        $this->pesanSukses = 'Status bimbingan murid telah ditandai selesai. Slot kuota bimbingan Anda kini tersedia kembali.';
+    }
+
     public function render()
     {
         $mentorId = Auth::id();
@@ -19,7 +36,7 @@ class MuridAktif extends Component
             ->with(['peserta:id,nama,email'])
             ->get();
 
-        $materiIds = Materi::where('mentor_id', $mentorId)->pluck('id');
+        $materiIds = Materi::withTrashed()->where('mentor_id', $mentorId)->pluck('id');
         $pesertaIds = $pengajuanAktif->pluck('peserta_id');
 
         // 1 query agregasi untuk semua murid (hilangkan 4N+1 query)
@@ -30,9 +47,9 @@ class MuridAktif extends Component
             ->get()
             ->keyBy('peserta_id');
 
-        // 1 query untuk latihan terbaru + eager load materi
+        // 1 query untuk latihan terbaru + eager load materi (termasuk yang di-soft-delete)
         $latestIds = $statsByPeserta->pluck('latest_id')->filter();
-        $latestLatihanByPeserta = Latihan::with('materi:id,judul')
+        $latestLatihanByPeserta = Latihan::with(['materi' => fn ($q) => $q->withTrashed()->select('id', 'judul')])
             ->whereIn('id', $latestIds)
             ->get()
             ->keyBy('peserta_id');

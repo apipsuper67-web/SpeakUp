@@ -4,6 +4,13 @@
         <p class="text-sm text-slate-500">Pantau aktivitas latihan dan progres kemampuan public speaking setiap murid Anda.</p>
     </div>
 
+    @if($pesanSukses)
+        <div class="p-4 rounded-2xl bg-green-50 border border-green-200 text-green-800 text-sm flex items-center justify-between">
+            <span>✓ {{ $pesanSukses }}</span>
+            <button type="button" wire:click="$set('pesanSukses', null)" class="text-green-600 hover:text-green-800 font-bold">&times;</button>
+        </div>
+    @endif
+
     @if($muridList->isEmpty())
         <div class="glass-card p-12 rounded-3xl text-center">
             <div class="w-16 h-16 clay-icon clay-icon-blue mx-auto mb-4">
@@ -52,7 +59,7 @@
                             <span class="text-slate-400 block font-semibold text-[11px]">Latihan Terakhir:</span>
                             @if($item['latihan_terbaru'])
                                 <div class="flex items-center justify-between p-2 rounded-xl bg-purple-50/50 border border-purple-100/50">
-                                    <span class="font-medium text-slate-800 truncate mr-2">{{ $item['latihan_terbaru']->materi->judul }}</span>
+                                    <span class="font-medium text-slate-800 truncate mr-2">{{ $item['latihan_terbaru']->materi?->judul ?? 'Materi Dihapus' }}</span>
                                     <span class="text-purple-700 font-black whitespace-nowrap">{{ $item['latihan_terbaru']->skor ? $item['latihan_terbaru']->skor . ' pts' : '-' }}</span>
                                 </div>
                             @else
@@ -61,13 +68,21 @@
                         </div>
                     </div>
 
-                    @if($item['latihan_terbaru'])
-                        <div class="mt-5 pt-4 border-t border-slate-100">
-                            <a wire:navigate href="{{ route('mentor.detail-latihan', $item['latihan_terbaru']->id) }}" class="w-full py-3 px-4 clay-btn clay-btn-primary text-xs flex items-center justify-center space-x-1.5">
+                    <div class="mt-5 pt-4 border-t border-slate-100 flex flex-col sm:flex-row gap-2">
+                        @if($item['latihan_terbaru'])
+                            <a wire:navigate href="{{ route('mentor.detail-latihan', $item['latihan_terbaru']->id) }}" class="flex-1 py-3 px-4 clay-btn clay-btn-primary text-xs flex items-center justify-center space-x-1.5">
                                 <span>Lihat Latihan & Feedback &rarr;</span>
                             </a>
-                        </div>
-                    @endif
+                        @endif
+                        <button
+                            type="button"
+                            wire:click="selesaikanBimbingan({{ $item['pengajuan_id'] }})"
+                            wire:confirm="Tandai bimbingan dengan {{ $item['peserta']->nama }} sebagai selesai? Slot kuota Anda akan terbuka kembali."
+                            class="py-3 px-4 rounded-xl bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-600 font-bold text-xs transition"
+                        >
+                            ✓ Tandai Selesai
+                        </button>
+                    </div>
                 </div>
             @endforeach
         </div>

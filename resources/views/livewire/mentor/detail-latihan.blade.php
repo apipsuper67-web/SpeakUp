@@ -21,11 +21,11 @@
         <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
                 <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-purple-100 text-purple-700">
-                    {{ $latihan->materi->topik }}
+                    {{ $latihan->materi?->topik ?? 'Umum' }}
                 </span>
-                <h1 class="text-2xl font-black text-slate-900 mt-2">{{ $latihan->materi->judul }}</h1>
+                <h1 class="text-2xl font-black text-slate-900 mt-2">{{ $latihan->materi?->judul ?? 'Materi Dihapus' }}</h1>
                 <p class="text-xs text-slate-500 mt-1">
-                    Murid: <strong>{{ $latihan->peserta->nama }}</strong> ({{ $latihan->peserta->email }}) &bull; Sesi: {{ $latihan->created_at->format('d M Y, H:i') }}
+                    Murid: <strong>{{ $latihan->peserta?->nama ?? '-' }}</strong> ({{ $latihan->peserta?->email ?? '-' }}) &bull; Sesi: {{ $latihan->created_at->format('d M Y, H:i') }}
                 </p>
             </div>
 
@@ -41,7 +41,7 @@
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-6 pt-4 border-t border-slate-100 text-xs">
             <div>
                 <span class="text-slate-400 block">Durasi Aktual:</span>
-                <span class="font-bold text-slate-800">{{ $latihan->durasi_detik }} Detik (Target: {{ $latihan->materi->target_durasi_detik }}s)</span>
+                <span class="font-bold text-slate-800">{{ $latihan->durasi_detik }} Detik (Target: {{ $latihan->materi?->target_durasi_detik ?? 0 }}s)</span>
             </div>
             <div>
                 <span class="text-slate-400 block">Sumber Masukan:</span>

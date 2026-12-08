@@ -23,9 +23,12 @@ class Progres extends Component
 
         $skorHistory = Latihan::where('peserta_id', $pesertaId)
             ->whereNotNull('skor')
-            ->orderBy('created_at', 'asc')
+            ->latest('created_at')
+            ->latest('id')
             ->take(15)
-            ->get(['skor', 'created_at']);
+            ->get(['skor', 'created_at'])
+            ->reverse()
+            ->values();
 
         $chartLabels = $skorHistory->map(fn ($item) => $item->created_at->format('d/m H:i'))->toArray();
         $chartScores = $skorHistory->map(fn ($item) => $item->skor)->toArray();

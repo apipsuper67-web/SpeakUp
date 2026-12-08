@@ -184,4 +184,151 @@ class AturanBisnisSpeakUpTest extends TestCase
             ->get(route('audio.stream', $latihanA->id))
             ->assertStatus(403);
     }
+
+    /**
+     * Test BUG-01: Soft-delete materi yang memiliki riwayat latihan tidak menyebabkan crash HTTP 500.
+     */
+    public function test_soft_delete_materi_tidak_menyebabkan_crash_pada_halaman_peserta_dan_mentor()
+    {
+        $mentor = User::factory()->create(['role' => 'mentor', 'nama' => 'Mentor SoftDelete']);
+        ProfilMentor::create([
+            'user_id' => $mentor->id,
+            'bidang_keahlian' => 'Public Speaking',
+            'pengalaman_tahun' => 3,
+            'pendidikan' => 'S1',
+            'kuota_maks' => 5,
+        ]);
+
+        $peserta = User::factory()->create(['role' => 'peserta', 'nama' => 'Peserta SoftDelete']);
+        PengajuanMentor::create([
+            'peserta_id' => $peserta->id,
+            'mentor_id' => $mentor->id,
+            'status' => 'aktif',
+            'tanggal_pengajuan' => now(),
+        ]);
+
+        $materi = \App\Models\Materi::create([
+            'mentor_id' => $mentor->id,
+            'judul' => 'Materi Akan Dihapus',
+            'isi' => 'Isi panduan materi.',
+            'topik' => 'Pitching',
+            'target_durasi_detik' => 90,
+        ]);
+
+        $latihan = \App\Models\Latihan::create([
+            'peserta_id' => $peserta->id,
+            'materi_id' => $materi->id,
+            'durasi_detik' => 60,
+            'transkrip' => 'Transkrip latihan sebelum materi dihapus.',
+            'sumber' => 'teks',
+            'skor' => 88,
+        ]);
+
+        // Mentor menghapus materi (soft delete)
+        $materi->delete();
+
+        // Seluruh halaman peserta tetap 200 OK
+        $this->actingAs($peserta)->get(route('peserta.beranda'))->assertStatus(200);
+        $this->actingAs($peserta)->get(route('peserta.riwayat'))->assertStatus(200);
+        $this->actingAs($peserta)->get(route('peserta.hasil-latihan', $latihan->id))->assertStatus(200);
+
+        // Seluruh halaman mentor tetap 200 OK
+        $this->actingAs($mentor)->get(route('mentor.dashboard'))->assertStatus(200);
+        $this->actingAs($mentor)->get(route('mentor.murid-aktif'))->assertStatus(200);
+        $this->actingAs($mentor)->get(route('mentor.detail-latihan', $latihan->id))->assertStatus(200);
+    }
+
+    /**
+     * Test BUG-04: Grafik progres menampilkan 15 sesi TERBARU dalam urutan kronologis.
+     */
+    public function test_grafik_progres_menampilkan_15_sesi_terbaru_secara_kronologis()
+    {
+        $mentor = User::factory()->create(['role' => 'mentor']);
+        $peserta = User::factory()->create(['role' => 'peserta']);
+        $materi = \App\Models\Materi::create([
+            'mentor_id' => $mentor->id,
+            'judul' => 'Materi Progres',
+            'isi' => 'Panduan',
+            'topik' => 'Presentasi',
+            'target_durasi_detik' => 60,
+        ]);
+
+        // Buat 20 sesi dengan skor 61..80
+        for ($i = 1; $i <= 20; $i++) {
+            $lat = \App\Models\Latihan::create([
+                'peserta_id' => $peserta->id,
+                'materi_id' => $materi->id,
+                'durasi_detik' => 45,
+                'transkrip' => "Latihan sesi ke-{$i} untuk menguji grafik progres.",
+                'sumber' => 'teks',
+                'skor' => 60 + $i,
+            ]);
+            $lat->created_at = now()->subDays(21 - $i);
+            $lat->save();
+        }
+
+        $this->actingAs($peserta);
+        Livewire::test(\App\Livewire\Peserta\Progres::class)
+            ->assertViewHas('chartScores', range(66, 80));
+    }
+
+    /**
+     * Test lifecycle bimbingan: mentor tandai selesai membuka kuota, peserta bisa batal pending & ajukan ulang jika ditolak.
+     */
+    public function test_lifecycle_bimbingan_selesai_batal_dan_ajukan_ulang()
+    {
+        $mentor = User::factory()->create(['role' => 'mentor']);
+        ProfilMentor::create([
+            'user_id' => $mentor->id,
+            'bidang_keahlian' => 'Storytelling',
+            'pengalaman_tahun' => 4,
+            'pendidikan' => 'S1',
+            'kuota_maks' => 1,
+        ]);
+
+        $peserta1 = User::factory()->create(['role' => 'peserta']);
+        $pengajuan1 = PengajuanMentor::create([
+            'peserta_id' => $peserta1->id,
+            'mentor_id' => $mentor->id,
+            'status' => 'aktif',
+            'tanggal_pengajuan' => now(),
+        ]);
+
+        // Mentor menandai bimbingan peserta1 selesai -> kuota terbuka kembali
+        $this->actingAs($mentor);
+        Livewire::test(\App\Livewire\Mentor\MuridAktif::class)
+            ->call('selesaikanBimbingan', $pengajuan1->id);
+
+        $this->assertDatabaseHas('pengajuan_mentor', [
+            'id' => $pengajuan1->id,
+            'status' => 'selesai',
+        ]);
+
+        // Peserta2 yang sebelumnya ditolak kini bisa mengajukan ulang
+        $peserta2 = User::factory()->create(['role' => 'peserta']);
+        $pengajuan2 = PengajuanMentor::create([
+            'peserta_id' => $peserta2->id,
+            'mentor_id' => $mentor->id,
+            'status' => 'ditolak',
+            'tanggal_pengajuan' => now()->subDay(),
+        ]);
+
+        $this->actingAs($peserta2);
+        Livewire::test(DetailMentor::class, ['id' => $mentor->id])
+            ->call('ajukanMentor')
+            ->assertSet('pesanError', null);
+
+        $this->assertDatabaseHas('pengajuan_mentor', [
+            'id' => $pengajuan2->id,
+            'status' => 'pending',
+        ]);
+
+        // Peserta2 membatalkan pengajuan pending
+        Livewire::test(\App\Livewire\Peserta\MentorSaya::class)
+            ->call('batalkanPengajuan', $pengajuan2->id);
+
+        $this->assertDatabaseMissing('pengajuan_mentor', [
+            'id' => $pengajuan2->id,
+        ]);
+    }
 }

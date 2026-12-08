@@ -22,7 +22,17 @@
                 <span>✓</span>
                 <span>{{ $pesanSukses }}</span>
             </div>
-            <button wire:click="$set('pesanSukses', null)" class="text-green-600 hover:text-green-800">&times;</button>
+            <button type="button" wire:click="$set('pesanSukses', null)" class="text-green-600 hover:text-green-800">&times;</button>
+        </div>
+    @endif
+
+    @if($pesanError)
+        <div class="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-800 text-sm flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <span>⚠️</span>
+                <span>{{ $pesanError }}</span>
+            </div>
+            <button type="button" wire:click="$set('pesanError', null)" class="text-red-600 hover:text-red-800">&times;</button>
         </div>
     @endif
 
@@ -84,7 +94,12 @@
 
                     <div class="flex items-center space-x-2 w-full md:w-auto justify-end">
                         @if($item->status === 'menunggu_konfirmasi')
-                            <button wire:click="batalkanSesi({{ $item->id }})" class="px-3 py-2 rounded-xl bg-red-50 text-red-600 text-xs font-bold hover:bg-red-100">
+                            <button
+                                type="button"
+                                wire:click="batalkanSesi({{ $item->id }})"
+                                wire:confirm="Yakin ingin menolak/membatalkan sesi VIP ini?"
+                                class="px-3 py-2 rounded-xl bg-red-50 text-red-600 text-xs font-bold hover:bg-red-100"
+                            >
                                 Tolak
                             </button>
                             <button wire:click="konfirmasiSesi({{ $item->id }})" class="px-4 py-2 rounded-xl bg-green-600 text-white text-xs font-bold hover:bg-green-700 shadow">

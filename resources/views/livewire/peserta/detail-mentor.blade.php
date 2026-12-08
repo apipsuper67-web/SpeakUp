@@ -48,6 +48,11 @@
             </div>
 
             <!-- Action Button & Status -->
+            @php
+                $vipTersedia = ! empty($mentor->profilMentor?->foto_qris) && ! empty($mentor->profilMentor?->link_zoom_vip);
+                $vipMenunggu = $sesiVipSaya && $sesiVipSaya->status === 'menunggu_konfirmasi';
+                $vipAktif = $sesiVipSaya && $sesiVipSaya->status === 'terkonfirmasi';
+            @endphp
             <div class="w-full sm:w-auto flex flex-col sm:flex-row gap-3">
                 @if($pengajuan)
                     @if($pengajuan->status === 'aktif')
@@ -59,9 +64,19 @@
                             ⏳ Pengajuan Sedang Diproses
                         </div>
                     @elseif($pengajuan->status === 'ditolak')
-                        <div class="px-5 py-3 rounded-2xl bg-red-50 border border-red-200 text-red-700 font-bold text-sm text-center">
-                            ✕ Pengajuan Ditolak
-                        </div>
+                        @if($sisaKuota > 0)
+                            <button
+                                wire:click="ajukanMentor"
+                                wire:loading.attr="disabled"
+                                class="w-full sm:w-auto px-6 py-3 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-sm shadow-lg shadow-purple-500/25 transition"
+                            >
+                                Ajukan Ulang Bimbingan
+                            </button>
+                        @else
+                            <div class="px-5 py-3 rounded-2xl bg-red-50 border border-red-200 text-red-700 font-bold text-sm text-center">
+                                ✕ Pengajuan Ditolak (Kuota Penuh)
+                            </div>
+                        @endif
                     @elseif($pengajuan->status === 'selesai')
                         <div class="px-5 py-3 rounded-2xl bg-slate-100 text-slate-600 font-bold text-sm text-center">
                             Selesai Bimbingan
@@ -84,20 +99,39 @@
                     @endif
                 @endif
 
-                <!-- Tombol Booking Sesi VIP QRIS Instan -->
-                <button 
-                    type="button" 
-                    wire:click="$set('bukaModalVip', true)"
-                    class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-600 hover:to-orange-700 text-white font-bold text-sm shadow-lg shadow-orange-500/25 transition flex items-center justify-center space-x-2"
-                >
-                    <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                    <span>Bayar QRIS & Jadi VIP</span>
-                </button>
+                <!-- Tombol Booking Sesi VIP QRIS -->
+                @if($vipMenunggu)
+                    <div class="px-5 py-3 rounded-2xl bg-amber-50 border border-amber-200 text-amber-800 font-bold text-sm text-center">
+                        ⏳ VIP Menunggu Verifikasi
+                    </div>
+                @elseif($vipAktif)
+                    <div class="px-5 py-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold text-sm text-center">
+                        ✓ Sesi VIP Terkonfirmasi
+                    </div>
+                @elseif($vipTersedia)
+                    <button 
+                        type="button" 
+                        wire:click="$set('bukaModalVip', true)"
+                        class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-600 hover:to-orange-700 text-white font-bold text-sm shadow-lg shadow-orange-500/25 transition flex items-center justify-center space-x-2"
+                    >
+                        <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <span>Pesan Sesi VIP via QRIS</span>
+                    </button>
+                @else
+                    <button
+                        type="button"
+                        disabled
+                        title="Mentor belum melengkapi QRIS atau tautan ruang meeting"
+                        class="w-full sm:w-auto px-5 py-3 rounded-xl bg-slate-100 text-slate-400 font-bold text-xs cursor-not-allowed"
+                    >
+                        Layanan VIP Belum Tersedia
+                    </button>
+                @endif
             </div>
         </div>
 
-        <!-- POV MURID: BANNER KONTAK WHATSAPP RESPONSIF (hanya tampil jika mentor mengisi no_wa) -->
-        @if($mentor->profilMentor?->no_wa)
+        <!-- POV MURID: BANNER KONTAK WHATSAPP RESPONSIF (hanya tampil untuk murid aktif/selesai) -->
+        @if($mentor->profilMentor?->no_wa && $pengajuan && in_array($pengajuan->status, ['aktif', 'selesai']))
             @php
                 $noWaClean = preg_replace('/[^0-9]/', '', $mentor->profilMentor->no_wa);
                 if (str_starts_with($noWaClean, '0')) {
@@ -164,17 +198,21 @@
             <div class="space-y-1">
                 <div class="flex items-center space-x-2">
                     <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-800">
-                        QRIS Instan & Mentoring VIP
+                        Mentoring VIP 1-on-1 via QRIS
                     </span>
                     @if($sesiVipSaya && $sesiVipSaya->status === 'terkonfirmasi')
                         <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-green-100 text-green-700">
                             ✓ Anda Murid VIP Aktif
                         </span>
+                    @elseif($sesiVipSaya && $sesiVipSaya->status === 'menunggu_konfirmasi')
+                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-amber-200 text-amber-900">
+                            ⏳ Menunggu Verifikasi Mentor
+                        </span>
                     @endif
                 </div>
                 <h3 class="text-lg font-black text-slate-900">Belajar Privat Face to Face via Zoom dengan {{ $mentor->nama }}</h3>
                 <p class="text-xs text-slate-600">
-                    Daftar VIP sekarang! Bayar via QRIS otomatis langsung disetujui jadi murid VIP tanpa harus menunggu antrean konfirmasi manual.
+                    Pesan sesi bimbingan privat 1-on-1 via Zoom. Setelah memindai QRIS dan mengunggah bukti transfer, mentor akan memverifikasi pembayaran dan mengaktifkan tautan ruang meeting untuk Anda.
                 </p>
             </div>
             <div class="text-right whitespace-nowrap">
@@ -197,10 +235,14 @@
             </div>
             <div class="p-3 rounded-2xl bg-white/80 border border-amber-100 flex items-center justify-between">
                 <div>
-                    <span class="text-slate-400 block font-semibold text-[11px]">Ruang Tatap Muka:</span>
-                    <span class="font-bold {{ $sesiVipSaya && $sesiVipSaya->status === 'terkonfirmasi' ? 'text-green-700' : 'text-slate-500' }}">
-                        {{ $sesiVipSaya && $sesiVipSaya->status === 'terkonfirmasi' ? 'Tautan Zoom Siap' : 'Tersedia setelah bayar' }}
-                    </span>
+                    <span class="text-slate-400 block font-semibold text-[11px]">Status Ruang Tatap Muka:</span>
+                    @if($sesiVipSaya && $sesiVipSaya->status === 'terkonfirmasi')
+                        <span class="font-bold text-green-700">Tautan Zoom Siap ({{ $sesiVipSaya->jadwal_sesi->format('d M, H:i') }})</span>
+                    @elseif($sesiVipSaya && $sesiVipSaya->status === 'menunggu_konfirmasi')
+                        <span class="font-bold text-amber-700">Menunggu Verifikasi ({{ $sesiVipSaya->jadwal_sesi->format('d M, H:i') }})</span>
+                    @else
+                        <span class="font-bold text-slate-500">Tersedia setelah diverifikasi mentor</span>
+                    @endif
                 </div>
                 @if($sesiVipSaya && $sesiVipSaya->status === 'terkonfirmasi' && str_starts_with((string) $sesiVipSaya->link_meeting, 'https://'))
                     <a href="{{ $sesiVipSaya->link_meeting }}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-xl text-xs font-bold hover:shadow transition flex items-center space-x-1.5">
@@ -239,7 +281,7 @@
                         <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200 text-xs text-amber-900 space-y-1">
                             <p><strong>Mentor:</strong> {{ $mentor->nama }}</p>
                             <p><strong>Total Biaya:</strong> <span class="text-sm font-black text-amber-700">Rp {{ number_format($mentor->profilMentor?->tarif_vip ?? 150000, 0, ',', '.') }}</span></p>
-                            <p class="text-[11px] text-amber-800">Setelah scan QRIS di langkah berikutnya, status Anda otomatis langsung menjadi Murid VIP!</p>
+                            <p class="text-[11px] text-amber-800">Setelah scan QRIS dan mengunggah bukti transfer di langkah berikutnya, mentor akan memverifikasi dan mengaktifkan tautan Zoom VIP Anda.</p>
                         </div>
 
                         <div>
@@ -262,6 +304,7 @@
                                 placeholder="Contoh: Bedah naskah presentasi tugas akhir, latihan intonasi, gestur tubuh..." 
                                 class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
                             ></textarea>
+                            @error('catatanSesi') <span class="text-xs text-red-500 mt-1 block">{{ $message }}</span> @enderror
                         </div>
 
                         <div class="flex items-center justify-end space-x-3 pt-3 border-t border-slate-100">
@@ -283,11 +326,9 @@
                             @if($mentor->profilMentor?->foto_qris)
                                 <img src="{{ asset('storage/' . $mentor->profilMentor->foto_qris) }}" alt="QRIS Mentor" class="w-56 h-56 object-contain mx-auto rounded-2xl shadow-sm">
                             @else
-                                <!-- Demo QRIS Fallback SVG jika mentor belum upload gambar khusus -->
-                                <div class="w-56 h-56 bg-white p-3 rounded-2xl shadow-sm flex flex-col items-center justify-center space-y-2 mx-auto">
-                                    <svg class="w-24 h-24 text-slate-800" fill="currentColor" viewBox="0 0 24 24"><path d="M2 2h8v8H2V2zm2 2v4h4V4H4zm8-2h8v8h-8V2zm2 2v4h4V4h-4zM2 14h8v8H2v-8zm2 2v4h4v-4H4zm14 2h2v4h-4v-2h2v-2zm-6-2h2v2h-2v-2zm2 2h2v2h-2v-2zm2-2h2v2h-2v-2zm0 4h2v2h-2v-2zM5 5h2v2H5V5zm12 0h2v2h-2V5zM5 17h2v2H5v-2z"/></svg>
-                                    <span class="text-xs font-black text-slate-800">QRIS STANDAR NASIONAL</span>
-                                    <span class="text-[10px] text-slate-400">Gopay / OVO / Dana / BCA / LinkAja</span>
+                                <div class="w-56 h-56 bg-white p-4 rounded-2xl shadow-sm flex flex-col items-center justify-center space-y-2 mx-auto text-center">
+                                    <span class="text-xs font-bold text-red-600">QRIS Mentor Belum Tersedia</span>
+                                    <span class="text-[11px] text-slate-500">Hubungi mentor untuk melengkapi kode QRIS sebelum melakukan pembayaran.</span>
                                 </div>
                             @endif
                             <div class="mt-2 text-center">
@@ -332,8 +373,8 @@
                                     class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-bold text-xs shadow-lg shadow-green-500/25 transition flex items-center space-x-1.5"
                                     wire:loading.attr="disabled"
                                 >
-                                    <span wire:loading.remove>✓ Saya Sudah Bayar (Aktivasi VIP Instan)</span>
-                                    <span wire:loading>Memverifikasi & Mengaktifkan...</span>
+                                    <span wire:loading.remove>✓ Kirim Bukti Bayar untuk Verifikasi</span>
+                                    <span wire:loading>Mengirim Bukti Pembayaran...</span>
                                 </button>
                             @else
                                 <button 

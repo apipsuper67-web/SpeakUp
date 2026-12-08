@@ -30,7 +30,7 @@ class DetailLatihan extends Component
 
         $latihan = Latihan::with('materi')->findOrFail($this->latihanId);
 
-        if ($latihan->materi->mentor_id !== Auth::id()) {
+        if ($latihan->materi?->mentor_id !== Auth::id()) {
             abort(403, 'Akses ditolak. Anda bukan pemilik materi latihan ini.');
         }
 
@@ -50,7 +50,7 @@ class DetailLatihan extends Component
         $mentorId = Auth::id();
         $latihan = Latihan::with('materi')->findOrFail($this->latihanId);
 
-        if ($latihan->materi->mentor_id !== $mentorId) {
+        if ($latihan->materi?->mentor_id !== $mentorId) {
             abort(403, 'Akses feedback ditolak.');
         }
 
@@ -65,7 +65,7 @@ class DetailLatihan extends Component
     public function render()
     {
         $latihan = Latihan::with(['peserta', 'materi', 'feedback.mentor'])
-            ->whereHas('materi', fn ($q) => $q->where('mentor_id', Auth::id()))
+            ->whereHas('materi', fn ($q) => $q->withTrashed()->where('mentor_id', Auth::id()))
             ->findOrFail($this->latihanId);
 
         return view('livewire.mentor.detail-latihan', [

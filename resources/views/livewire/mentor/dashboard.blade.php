@@ -108,10 +108,10 @@
                             </div>
                             <div class="min-w-0 space-y-0.5">
                                 <div class="flex items-center space-x-2">
-                                    <span class="font-bold text-[#2D3142] text-sm">{{ $lat->peserta->nama }}</span>
+                                    <span class="font-bold text-[#2D3142] text-sm">{{ $lat->peserta?->nama ?? '-' }}</span>
                                     <span class="text-xs text-[#7B839E]">&bull; {{ $lat->created_at->diffForHumans() }}</span>
                                 </div>
-                                <h4 class="text-xs font-bold text-[#6D62E8] truncate">{{ $lat->materi->judul }}</h4>
+                                <h4 class="text-xs font-bold text-[#6D62E8] truncate">{{ $lat->materi?->judul ?? 'Materi Dihapus' }}</h4>
                                 <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#7B839E]">
                                     <span class="inline-flex items-center gap-1">
                                         <svg class="w-3.5 h-3.5 text-[#7E74F1]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>

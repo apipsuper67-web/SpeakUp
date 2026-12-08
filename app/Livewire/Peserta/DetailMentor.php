@@ -11,6 +11,7 @@ use App\Models\SesiVip;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Storage;
 
 class DetailMentor extends Component
@@ -55,6 +56,14 @@ class DetailMentor extends Component
         $this->pesanError = null;
         $pesertaId = Auth::id();
 
+        $rateKey = 'ajukan-mentor:' . $pesertaId;
+        if (RateLimiter::tooManyAttempts($rateKey, 5)) {
+            $detik = RateLimiter::availableIn($rateKey);
+            $this->pesanError = "Terlalu banyak permintaan pengajuan. Silakan coba lagi dalam {$detik} detik.";
+            return;
+        }
+        RateLimiter::hit($rateKey, 60);
+
         $mentor = User::where('id', $this->mentorId)
             ->where('role', 'mentor')
             ->with('profilMentor')
@@ -67,7 +76,7 @@ class DetailMentor extends Component
                     ->lockForUpdate()
                     ->first();
 
-                if ($existing) {
+                if ($existing && $existing->status !== 'ditolak') {
                     throw new \DomainException("Anda sudah pernah mengajukan diri ke mentor ini dengan status: {$existing->status}.");
                 }
 
@@ -80,12 +89,19 @@ class DetailMentor extends Component
                     throw new \DomainException('Kuota mentor sudah penuh.');
                 }
 
-                PengajuanMentor::create([
-                    'peserta_id' => $pesertaId,
-                    'mentor_id' => $this->mentorId,
-                    'status' => 'pending',
-                    'tanggal_pengajuan' => now(),
-                ]);
+                if ($existing && $existing->status === 'ditolak') {
+                    $existing->update([
+                        'status' => 'pending',
+                        'tanggal_pengajuan' => now(),
+                    ]);
+                } else {
+                    PengajuanMentor::create([
+                        'peserta_id' => $pesertaId,
+                        'mentor_id' => $this->mentorId,
+                        'status' => 'pending',
+                        'tanggal_pengajuan' => now(),
+                    ]);
+                }
             });
 
             $this->pesanSukses = 'Pengajuan bimbingan berhasil dikirim. Menunggu konfirmasi dari mentor.';
@@ -107,17 +123,35 @@ class DetailMentor extends Component
 
     public function konfirmasiPembayaranQris()
     {
+        $this->pesanSukses = null;
+        $this->pesanError = null;
+        $pesertaId = Auth::id();
+
+        $rateKey = 'booking-vip:' . $pesertaId;
+        if (RateLimiter::tooManyAttempts($rateKey, 5)) {
+            $detik = RateLimiter::availableIn($rateKey);
+            $this->pesanError = "Terlalu banyak percobaan pengiriman bukti pembayaran. Coba lagi dalam {$detik} detik.";
+            return;
+        }
+        RateLimiter::hit($rateKey, 60);
+
         $this->validate([
             'jadwalPilihan' => ['required', 'date', 'after:now'],
             'catatanSesi' => ['nullable', 'string', 'max:500'],
             'buktiTransfer' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ]);
 
-        $pesertaId = Auth::id();
         $mentor = User::where('id', $this->mentorId)
             ->where('role', 'mentor')
             ->with('profilMentor')
             ->firstOrFail();
+
+        if (! $mentor->profilMentor?->foto_qris || ! $mentor->profilMentor?->link_zoom_vip) {
+            $this->pesanError = 'Layanan VIP untuk mentor ini belum aktif karena QRIS atau tautan ruang meeting belum dilengkapi mentor.';
+            $this->bukaModalVip = false;
+            $this->langkahBayar = 1;
+            return;
+        }
 
         $tarif = $mentor->profilMentor?->tarif_vip ?? 150000;
         $buktiPath = $this->buktiTransfer->store('bukti-bayar-vip', 'local');
@@ -151,6 +185,9 @@ class DetailMentor extends Component
             $this->bukaModalVip = false;
             $this->langkahBayar = 1;
             return;
+        } catch (\Throwable $e) {
+            Storage::disk('local')->delete($buktiPath);
+            throw $e;
         }
 
         $this->reset(['buktiTransfer', 'catatanSesi']);

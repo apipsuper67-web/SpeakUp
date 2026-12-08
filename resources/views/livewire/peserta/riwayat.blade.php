@@ -44,11 +44,11 @@
                     <div class="space-y-1.5 flex-1 min-w-0">
                         <div class="flex items-center space-x-2">
                             <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-purple-50 text-purple-700">
-                                {{ $latihan->materi->topik }}
+                                {{ $latihan->materi?->topik ?? 'Umum' }}
                             </span>
                             <span class="text-xs text-slate-400">&bull; {{ $latihan->created_at->format('d M Y, H:i') }}</span>
                         </div>
-                        <h3 class="text-base font-bold text-slate-900 truncate">{{ $latihan->materi->judul }}</h3>
+                        <h3 class="text-base font-bold text-slate-900 truncate">{{ $latihan->materi?->judul ?? 'Materi Dihapus' }}</h3>
                         <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">
                             <span class="inline-flex items-center gap-1.5">
                                 <svg class="w-3.5 h-3.5 text-[#7E74F1]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -63,7 +63,7 @@
                                     Teks
                                 @endif
                             </span>
-                            <span>Mentor: {{ $latihan->materi->mentor->nama }}</span>
+                            <span>Mentor: {{ $latihan->materi?->mentor?->nama ?? '-' }}</span>
                             @if($latihan->feedback->isNotEmpty())
                                 <span class="text-green-600 font-semibold">✓ Feedback siap</span>
                             @endif

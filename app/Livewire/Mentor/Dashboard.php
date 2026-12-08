@@ -24,11 +24,11 @@ class Dashboard extends Component
             ->where('status', 'pending')
             ->count();
 
-        // 3. Latihan terbaru dari murid (latihan pada materi milik mentor ini)
-        $materiIds = Materi::where('mentor_id', $mentorId)->pluck('id');
+        // 3. Latihan terbaru dari murid (termasuk materi yang sudah di-soft-delete agar riwayat tetap aman)
+        $materiIds = Materi::withTrashed()->where('mentor_id', $mentorId)->pluck('id');
 
         $latihanTerbaru = Latihan::whereIn('materi_id', $materiIds)
-            ->with(['peserta', 'materi', 'feedback'])
+            ->with(['peserta:id,nama', 'materi', 'feedback'])
             ->latest()
             ->take(6)
             ->get();
