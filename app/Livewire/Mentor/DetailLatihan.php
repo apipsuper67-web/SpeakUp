@@ -68,8 +68,10 @@ class DetailLatihan extends Component
             ->whereHas('materi', fn ($q) => $q->withTrashed()->where('mentor_id', Auth::id()))
             ->findOrFail($this->latihanId);
 
+        $namaPeserta = $latihan->peserta?->nama ?? 'Peserta';
+
         return view('livewire.mentor.detail-latihan', [
             'latihan' => $latihan,
-        ])->layout('layouts.app', ['title' => "Evaluasi Latihan: {$latihan->peserta->nama}"]);
+        ])->layout('layouts.app', ['title' => "Evaluasi Latihan: {$namaPeserta}"]);
     }
 }

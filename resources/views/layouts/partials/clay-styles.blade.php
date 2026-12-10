@@ -418,17 +418,15 @@
        ============================================================ */
     @keyframes clayPageEnter {
         0% {
-            opacity: 0;
-            transform: translateY(14px) scale(0.992);
+            transform: translateY(8px);
         }
         100% {
-            opacity: 1;
-            transform: translateY(0) scale(1);
+            transform: translateY(0);
         }
     }
 
     .clay-page-enter {
-        animation: clayPageEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation: clayPageEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     /* Sidebar Item Hover & Active Smoothness */

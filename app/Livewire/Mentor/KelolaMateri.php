@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Mentor;
 
+use Livewire\Attributes\Locked;
 use Livewire\Component;
 use Livewire\WithPagination;
 use App\Models\Materi;
@@ -10,6 +11,8 @@ use Illuminate\Support\Facades\Auth;
 class KelolaMateri extends Component
 {
     use WithPagination;
+
+    #[Locked]
     public ?int $materiId = null;
     public string $judul = '';
     public string $isi = '';

@@ -21,7 +21,7 @@ class AudioStreamController extends Controller
             abort(403, 'Anda tidak memiliki izin mengakses rekaman ini.');
         }
 
-        if (! $latihan->audio_rekaman) {
+        if (! $latihan->audio_rekaman || str_contains($latihan->audio_rekaman, '..')) {
             abort(404);
         }
 
@@ -39,6 +39,8 @@ class AudioStreamController extends Controller
         return response()->file($path, [
             'Content-Type' => $mime,
             'Accept-Ranges' => 'bytes',
+            'Cache-Control' => 'private, no-store, no-cache, must-revalidate, max-age=0',
+            'X-Content-Type-Options' => 'nosniff',
         ]);
     }
 }

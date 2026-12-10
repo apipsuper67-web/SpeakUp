@@ -4,7 +4,7 @@
         <div class="clay-nav-pill px-4 sm:px-6 py-3.5 flex items-center justify-between">
             <div class="flex items-center space-x-3">
                 <div class="w-10 h-10 sm:w-11 sm:h-11 clay-icon clay-icon-white p-1.5">
-                    <img src="{{ asset('images/logo.jpg') }}" alt="SpeakUp Logo" class="w-full h-full rounded-lg object-contain">
+                    <img src="{{ asset('images/logo.jpg') }}" alt="SpeakUp Logo" width="40" height="40" class="w-full h-full rounded-lg object-contain">
                 </div>
                 <span class="text-xl sm:text-2xl font-extrabold text-[#2D3142] tracking-tight">Speak<span class="text-[#7E74F1]">Up</span></span>
             </div>
@@ -70,6 +70,7 @@
         </div>
     </header>
 
+    <main>
     <!-- Hero Section with Claymorphism & 3D Popout Effect -->
     <section class="relative pt-8 pb-20 overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -297,25 +298,25 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 <div class="clay-card p-6">
                     <div class="w-12 h-12 clay-icon clay-icon-lavender text-base font-extrabold mb-4">01</div>
-                    <h4 class="font-bold text-[#2D3142] mb-1">Daftar Akun</h4>
+                    <h3 class="font-bold text-[#2D3142] mb-1">Daftar Akun</h3>
                     <p class="text-xs text-[#6A728A] leading-relaxed">Pilih peran sebagai Peserta atau Mentor sesuai tujuan Anda.</p>
                 </div>
 
                 <div class="clay-card p-6">
                     <div class="w-12 h-12 clay-icon clay-icon-blue text-base font-extrabold mb-4">02</div>
-                    <h4 class="font-bold text-[#2D3142] mb-1">Pilih Mentor</h4>
+                    <h3 class="font-bold text-[#2D3142] mb-1">Pilih Mentor</h3>
                     <p class="text-xs text-[#6A728A] leading-relaxed">Ajukan diri ke mentor pilihan sesuai bidang keahlian dan kuota.</p>
                 </div>
 
                 <div class="clay-card p-6">
                     <div class="w-12 h-12 clay-icon clay-icon-peach text-base font-extrabold mb-4">03</div>
-                    <h4 class="font-bold text-[#2D3142] mb-1">Latihan Mandiri</h4>
+                    <h3 class="font-bold text-[#2D3142] mb-1">Latihan Mandiri</h3>
                     <p class="text-xs text-[#6A728A] leading-relaxed">Akses materi mentor, mulai timer bicara, dan rekam pidato Anda.</p>
                 </div>
 
                 <div class="clay-card p-6">
                     <div class="w-12 h-12 clay-icon clay-icon-mint text-base font-extrabold mb-4">04</div>
-                    <h4 class="font-bold text-[#2D3142] mb-1">Review & Tumbuh</h4>
+                    <h3 class="font-bold text-[#2D3142] mb-1">Review & Tumbuh</h3>
                     <p class="text-xs text-[#6A728A] leading-relaxed">Dapatkan skor AI, catatan mentor, pantau grafik progres, dan beri ulasan.</p>
                 </div>
             </div>
@@ -326,7 +327,7 @@
     <section class="py-16">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="clay-lavender p-10 sm:p-14 text-center relative overflow-hidden">
-                <h3 class="text-3xl sm:text-4xl font-extrabold text-[#2D3142] mb-4">Siap Berbicara di Hadapan Ratusan Orang?</h3>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-[#2D3142] mb-4">Siap Berbicara di Hadapan Ratusan Orang?</h2>
                 <p class="text-[#2D3142] font-bold text-sm sm:text-base max-w-xl mx-auto mb-8">
                     <span class="font-extrabold text-[#5E52E5]">GABUNG SEKARANG !!!</span> bersama peserta lainnya dan temukan mentor public speaking terbaik Anda hari ini.
                 </p>
@@ -341,4 +342,5 @@
             </div>
         </div>
     </section>
+    </main>
 </div>

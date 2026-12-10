@@ -48,15 +48,16 @@ PENTING: Berikan HANYA format JSON valid tanpa tanda markdown tambahan (tanpa ta
 EOT;
 
         $targetModels = config('services.gemini.models', [
-            'gemini-3.1-flash-lite',
-            'gemini-3.5-flash-lite',
-            'gemini-flash-lite-latest',
+            'gemini-2.5-flash',
+            'gemini-2.0-flash',
+            'gemini-flash-latest',
         ]);
-        $timeout = max(5, (int) config('services.gemini.timeout', 12));
+        $timeout = max(5, (int) config('services.gemini.timeout', 10));
+        $verifySsl = (bool) config('services.gemini.verify_ssl', true);
 
         foreach ($targetModels as $model) {
             try {
-                $response = Http::withOptions(['verify' => ! app()->isLocal()])
+                $response = Http::withOptions(['verify' => $verifySsl])
                     ->withHeaders(['x-goog-api-key' => $apiKey])
                     ->timeout($timeout)
                     ->post("https://generativelanguage.googleapis.com/v1beta/models/{$model}:generateContent", [

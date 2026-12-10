@@ -40,11 +40,17 @@ class Riwayat extends Component
             ->with(['materi.mentor', 'feedback']);
 
         if (! empty($this->filterTanggalMulai)) {
-            $query->where('created_at', '>=', Carbon::parse($this->filterTanggalMulai)->startOfDay());
+            try {
+                $query->where('created_at', '>=', Carbon::parse($this->filterTanggalMulai)->startOfDay());
+            } catch (\Throwable) {
+            }
         }
 
         if (! empty($this->filterTanggalSelesai)) {
-            $query->where('created_at', '<=', Carbon::parse($this->filterTanggalSelesai)->endOfDay());
+            try {
+                $query->where('created_at', '<=', Carbon::parse($this->filterTanggalSelesai)->endOfDay());
+            } catch (\Throwable) {
+            }
         }
 
         $riwayatLatihan = $query->latest()->paginate(10);

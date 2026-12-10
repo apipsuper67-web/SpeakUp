@@ -196,6 +196,32 @@ class DetailMentor extends Component
         $this->pesanSukses = 'Bukti pembayaran QRIS berhasil dikirim! Mentor akan segera memverifikasi dan mengaktifkan tautan Zoom VIP Anda.';
     }
 
+    public function batalkanSesiVip(int $sesiVipId): void
+    {
+        $this->pesanSukses = null;
+        $this->pesanError = null;
+
+        $sesi = SesiVip::where('id', $sesiVipId)
+            ->where('peserta_id', Auth::id())
+            ->where('mentor_id', $this->mentorId)
+            ->where('status', 'menunggu_konfirmasi')
+            ->first();
+
+        if (! $sesi) {
+            $this->pesanError = 'Pesanan VIP tidak dapat dibatalkan karena sudah diproses atau tidak ditemukan.';
+            return;
+        }
+
+        $buktiPath = $sesi->bukti_bayar;
+        $sesi->update(['status' => 'dibatalkan', 'bukti_bayar' => null]);
+
+        if ($buktiPath) {
+            Storage::disk('local')->delete($buktiPath);
+        }
+
+        $this->pesanSukses = 'Pesanan sesi VIP berhasil dibatalkan. Anda dapat menjadwalkan ulang kapan saja.';
+    }
+
     public function render()
     {
         $mentor = User::where('id', $this->mentorId)
