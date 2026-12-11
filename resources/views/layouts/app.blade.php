@@ -4,11 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Portal latihan public speaking SpeakUp dengan evaluasi Gemini AI dan bimbingan mentor ahli.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ $title ?? 'SpeakUp Dashboard' }}">
+    <meta property="og:description" content="Portal latihan public speaking SpeakUp dengan evaluasi Gemini AI dan bimbingan mentor ahli.">
+    <meta property="og:image" content="{{ asset('images/logo.jpg') }}">
+    <link rel="icon" type="image/jpeg" href="{{ asset('images/logo.jpg') }}">
     <title>{{ $title ?? 'SpeakUp Dashboard' }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=optional" rel="stylesheet"></noscript>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @include('layouts.partials.clay-styles')
     @livewireStyles

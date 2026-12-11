@@ -1,4 +1,4 @@
-<div x-data="{ mobileMenuOpen: false }" class="clay-page-enter">
+<div x-data="{ mobileMenuOpen: false }">
     <!-- Floating Claymorphism Navbar (Responsif + Animated Hamburger di HP) -->
     <header class="relative z-30 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
         <div class="clay-nav-pill px-4 sm:px-6 py-3.5 flex items-center justify-between">
@@ -6,10 +6,10 @@
                 <div class="w-10 h-10 sm:w-11 sm:h-11 clay-icon clay-icon-white p-1.5">
                     <img src="{{ asset('images/logo.jpg') }}" alt="SpeakUp Logo" width="40" height="40" class="w-full h-full rounded-lg object-contain">
                 </div>
-                <span class="text-xl sm:text-2xl font-extrabold text-[#2D3142] tracking-tight">Speak<span class="text-[#7E74F1]">Up</span></span>
+                <span class="text-xl sm:text-2xl font-extrabold text-[#2D3142] tracking-tight">Speak<span class="text-[#5346D9]">Up</span></span>
             </div>
             
-            <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold text-[#6A728A]">
+            <nav aria-label="Navigasi Utama" class="hidden md:flex items-center space-x-8 text-sm font-semibold text-[#4B5268]">
                 <a href="#fitur" class="hover:text-[#7E74F1] transition">Fitur Unggulan</a>
                 <a href="#cara-kerja" class="hover:text-[#7E74F1] transition">Cara Kerja</a>
             </nav>
@@ -78,16 +78,16 @@
                 
                 <!-- Left Column: Copywriting & CTAs -->
                 <div class="lg:col-span-7 space-y-6">
-                    <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full clay-card-sm text-[#6D62E8] text-xs font-bold tracking-wide uppercase">
-                        <span class="w-2.5 h-2.5 rounded-full bg-[#7E74F1] animate-pulse"></span>
+                    <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full clay-card-sm text-[#4F43CE] text-xs font-bold tracking-wide uppercase">
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#5346D9] animate-pulse"></span>
                         <span>Platform Public Speaking #1 Berbasis AI</span>
                     </div>
 
                     <h1 class="text-4xl sm:text-6xl font-extrabold text-[#2D3142] tracking-tight leading-[1.15]">
-                        Kuasai Panggung, Bicara Penuh <span class="text-[#7E74F1]">Percaya Diri</span>
+                        Kuasai Panggung, Bicara Penuh <span class="text-[#5346D9]">Percaya Diri</span>
                     </h1>
 
-                    <p class="text-base sm:text-lg text-[#6A728A] max-w-xl leading-relaxed">
+                    <p class="text-base sm:text-lg text-[#4B5268] max-w-xl leading-relaxed">
                         SpeakUp mempertemukan Anda dengan mentor public speaking terbaik. Latihan dengan timer interaktif, perekam suara otomatis, dan evaluasi langsung dari Gemini AI serta feedback mentor ahli.
                     </p>
 
@@ -104,16 +104,16 @@
                     <!-- Clay Micro Stats Tiles -->
                     <div class="grid grid-cols-3 gap-4 pt-6 max-w-lg">
                         <div class="clay-card-sm p-4 text-center">
-                            <div class="text-2xl font-extrabold text-[#7E74F1]">{{ $totalMentor > 0 ? $totalMentor : '3+' }}</div>
-                            <div class="text-xs font-semibold text-[#7B839E] mt-0.5">Mentor Ahli</div>
+                            <div class="text-2xl font-extrabold text-[#5346D9]">{{ $totalMentor > 0 ? $totalMentor : '3+' }}</div>
+                            <div class="text-xs font-semibold text-[#4B5268] mt-0.5">Mentor Ahli</div>
                         </div>
                         <div class="clay-card-sm p-4 text-center">
-                            <div class="text-2xl font-extrabold text-[#5B9BF3]">{{ $totalPeserta > 0 ? $totalPeserta : '100+' }}</div>
-                            <div class="text-xs font-semibold text-[#7B839E] mt-0.5">Peserta Aktif</div>
+                            <div class="text-2xl font-extrabold text-[#2563C9]">{{ $totalPeserta > 0 ? $totalPeserta : '100+' }}</div>
+                            <div class="text-xs font-semibold text-[#4B5268] mt-0.5">Peserta Aktif</div>
                         </div>
                         <div class="clay-card-sm p-4 text-center">
-                            <div class="text-2xl font-extrabold text-[#E58377]">AI Ready</div>
-                            <div class="text-xs font-semibold text-[#7B839E] mt-0.5">Analisis Instan</div>
+                            <div class="text-2xl font-extrabold text-[#C24135]">AI Ready</div>
+                            <div class="text-xs font-semibold text-[#4B5268] mt-0.5">Analisis Instan</div>
                         </div>
                     </div>
                 </div>
@@ -129,7 +129,7 @@
                                 <span class="w-3 h-3 rounded-full bg-[#FBD37A]"></span>
                                 <span class="w-3 h-3 rounded-full bg-[#7ADFB0]"></span>
                             </div>
-                            <span class="text-xs font-bold text-[#6D62E8] bg-[#ECE8FF] px-3 py-1 rounded-full">Sesi Latihan Langsung</span>
+                            <span class="text-xs font-bold text-[#493DC4] bg-[#ECE8FF] px-3 py-1 rounded-full">Sesi Latihan Langsung</span>
                         </div>
 
                         <!-- 3D Clay Illustration Container (Custom Ultra-Crisp 3D Claymorphism Stage) -->
@@ -213,7 +213,7 @@
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z"/></svg>
                                 </div>
                                 <div>
-                                    <div class="text-[10px] uppercase font-bold text-[#7B839E] tracking-wider">Deteksi Suara</div>
+                                    <div class="text-[10px] uppercase font-bold text-[#4B5268] tracking-wider">Deteksi Suara</div>
                                     <div class="text-xs font-bold text-[#2D3142]">Web Speech API</div>
                                 </div>
                             </div>
@@ -224,15 +224,15 @@
                                     <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                                 </div>
                                 <div>
-                                    <div class="text-[10px] uppercase font-bold text-[#7B839E]">Skor AI</div>
-                                    <div class="text-sm font-extrabold text-[#6D62E8]">92 / 100</div>
+                                    <div class="text-[10px] uppercase font-bold text-[#4B5268]">Skor AI</div>
+                                    <div class="text-sm font-extrabold text-[#493DC4]">92 / 100</div>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Card Footer Subtext -->
                         <div class="mt-9 text-center">
-                            <p class="text-xs font-medium text-[#7B839E]">"Public speaking bukan bakat bawaan, melainkan kebiasaan yang dilatih."</p>
+                            <p class="text-xs font-medium text-[#4B5268]">"Public speaking bukan bakat bawaan, melainkan kebiasaan yang dilatih."</p>
                         </div>
                     </div>
                 </div>
@@ -245,9 +245,9 @@
     <section id="fitur" class="py-16 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto space-y-3">
-                <span class="inline-block text-xs font-bold tracking-widest uppercase text-[#6D62E8] bg-[#ECE8FF] px-4 py-1.5 rounded-full">Keunggulan SpeakUp</span>
+                <span class="inline-block text-xs font-bold tracking-widest uppercase text-[#493DC4] bg-[#ECE8FF] px-4 py-1.5 rounded-full">Keunggulan SpeakUp</span>
                 <h2 class="text-3xl sm:text-4xl font-extrabold text-[#2D3142]">Segalanya yang Anda Butuhkan untuk Menjadi Pembicara Hebat</h2>
-                <p class="text-[#6A728A] text-sm sm:text-base">Kombinasi bimbingan mentor berpengalaman dan kecerdasan buatan Gemini AI.</p>
+                <p class="text-[#4B5268] text-sm sm:text-base">Kombinasi bimbingan mentor berpengalaman dan kecerdasan buatan Gemini AI.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-14">
@@ -257,7 +257,7 @@
                         <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z"/></svg>
                     </div>
                     <h3 class="text-xl font-bold text-[#2D3142] mb-2">Speech Recognition & Audio</h3>
-                    <p class="text-[#6A728A] text-sm leading-relaxed">
+                    <p class="text-[#4B5268] text-sm leading-relaxed">
                         Latihan langsung dengan suara melalui Web Speech API sekaligus merekam audio asli agar mentor dapat mendengar intonasi Anda.
                     </p>
                 </div>
@@ -268,7 +268,7 @@
                         <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z"/></svg>
                     </div>
                     <h3 class="text-xl font-bold text-[#2D3142] mb-2">Evaluasi Cerdas Gemini AI</h3>
-                    <p class="text-[#6A728A] text-sm leading-relaxed">
+                    <p class="text-[#4B5268] text-sm leading-relaxed">
                         Transkrip Anda dianalisis secara objektif mencakup kejelasan artikulasi, struktur pembuka & penutup, serta kesesuaian topik.
                     </p>
                 </div>
@@ -279,7 +279,7 @@
                         <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/></svg>
                     </div>
                     <h3 class="text-xl font-bold text-[#2D3142] mb-2">Mentoring Personal & VIP</h3>
-                    <p class="text-[#6A728A] text-sm leading-relaxed">
+                    <p class="text-[#4B5268] text-sm leading-relaxed">
                         Mentor ahli membatasi kuota agar bimbingan intensif, dilengkapi kontak WhatsApp responsif dan sesi privat tatap muka via Zoom.
                     </p>
                 </div>
@@ -291,7 +291,7 @@
     <section id="cara-kerja" class="py-16 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-xl mx-auto space-y-3 mb-14">
-                <span class="inline-block text-xs font-bold tracking-widest uppercase text-[#4A8FE7] bg-[#D9ECFF] px-4 py-1.5 rounded-full">Langkah Mudah</span>
+                <span class="inline-block text-xs font-bold tracking-widest uppercase text-[#1D54B5] bg-[#D9ECFF] px-4 py-1.5 rounded-full">Langkah Mudah</span>
                 <h2 class="text-3xl sm:text-4xl font-extrabold text-[#2D3142]">4 Langkah Menuju Percaya Diri</h2>
             </div>
 
@@ -299,25 +299,25 @@
                 <div class="clay-card p-6">
                     <div class="w-12 h-12 clay-icon clay-icon-lavender text-base font-extrabold mb-4">01</div>
                     <h3 class="font-bold text-[#2D3142] mb-1">Daftar Akun</h3>
-                    <p class="text-xs text-[#6A728A] leading-relaxed">Pilih peran sebagai Peserta atau Mentor sesuai tujuan Anda.</p>
+                    <p class="text-xs text-[#4B5268] leading-relaxed">Pilih peran sebagai Peserta atau Mentor sesuai tujuan Anda.</p>
                 </div>
 
                 <div class="clay-card p-6">
                     <div class="w-12 h-12 clay-icon clay-icon-blue text-base font-extrabold mb-4">02</div>
                     <h3 class="font-bold text-[#2D3142] mb-1">Pilih Mentor</h3>
-                    <p class="text-xs text-[#6A728A] leading-relaxed">Ajukan diri ke mentor pilihan sesuai bidang keahlian dan kuota.</p>
+                    <p class="text-xs text-[#4B5268] leading-relaxed">Ajukan diri ke mentor pilihan sesuai bidang keahlian dan kuota.</p>
                 </div>
 
                 <div class="clay-card p-6">
                     <div class="w-12 h-12 clay-icon clay-icon-peach text-base font-extrabold mb-4">03</div>
                     <h3 class="font-bold text-[#2D3142] mb-1">Latihan Mandiri</h3>
-                    <p class="text-xs text-[#6A728A] leading-relaxed">Akses materi mentor, mulai timer bicara, dan rekam pidato Anda.</p>
+                    <p class="text-xs text-[#4B5268] leading-relaxed">Akses materi mentor, mulai timer bicara, dan rekam pidato Anda.</p>
                 </div>
 
                 <div class="clay-card p-6">
                     <div class="w-12 h-12 clay-icon clay-icon-mint text-base font-extrabold mb-4">04</div>
                     <h3 class="font-bold text-[#2D3142] mb-1">Review & Tumbuh</h3>
-                    <p class="text-xs text-[#6A728A] leading-relaxed">Dapatkan skor AI, catatan mentor, pantau grafik progres, dan beri ulasan.</p>
+                    <p class="text-xs text-[#4B5268] leading-relaxed">Dapatkan skor AI, catatan mentor, pantau grafik progres, dan beri ulasan.</p>
                 </div>
             </div>
         </div>
@@ -329,7 +329,7 @@
             <div class="clay-lavender p-10 sm:p-14 text-center relative overflow-hidden">
                 <h2 class="text-3xl sm:text-4xl font-extrabold text-[#2D3142] mb-4">Siap Berbicara di Hadapan Ratusan Orang?</h2>
                 <p class="text-[#2D3142] font-bold text-sm sm:text-base max-w-xl mx-auto mb-8">
-                    <span class="font-extrabold text-[#5E52E5]">GABUNG SEKARANG !!!</span> bersama peserta lainnya dan temukan mentor public speaking terbaik Anda hari ini.
+                    <span class="font-extrabold text-[#4336B8]">GABUNG SEKARANG !!!</span> bersama peserta lainnya dan temukan mentor public speaking terbaik Anda hari ini.
                 </p>
                 <div class="flex flex-col sm:flex-row items-center justify-center space-y-3 sm:space-y-0 sm:space-x-4">
                     <a href="{{ route('register') }}" class="px-8 py-4 clay-btn clay-btn-primary text-sm">

@@ -215,7 +215,7 @@
                         type="url" 
                         id="linkZoomVip" 
                         wire:model="linkZoomVip" 
-                        placeholder="Contoh: https://zoom.us/j/123456789 atau https://meet.google.com/xyz-abcd" 
+                        placeholder="Masukkan tautan ruang meeting Zoom atau Google Meet Anda" 
                         class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white/80 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
                     >
                     <span class="text-[11px] text-slate-400 mt-0.5 block">Wajib menggunakan domain resmi Zoom, Google Meet, atau Microsoft Teams. Tautan ini dibagikan ke murid VIP setelah Anda mengonfirmasi bukti transfer.</span>

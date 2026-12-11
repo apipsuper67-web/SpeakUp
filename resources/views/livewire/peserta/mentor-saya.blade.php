@@ -59,7 +59,12 @@
                     </div>
 
                     <!-- Action Buttons -->
-                    <div class="flex items-center space-x-3 w-full sm:w-auto justify-end">
+                    <div class="flex flex-wrap items-center gap-2 sm:gap-3 w-full sm:w-auto justify-end">
+                        @if($pengajuan->status === 'selesai')
+                            <a wire:navigate href="{{ route('peserta.sertifikat', $pengajuan->id) }}" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow transition">
+                                Lihat Sertifikat
+                            </a>
+                        @endif
                         @if(in_array($pengajuan->status, ['aktif', 'selesai']))
                             <a href="{{ route('peserta.beri-ulasan', $pengajuan->mentor_id) }}" class="px-4 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 font-bold text-xs border border-amber-200 transition">
                                 ★ Beri Ulasan

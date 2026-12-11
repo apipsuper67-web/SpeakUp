@@ -143,39 +143,39 @@
     }
 
     .clay-icon-lavender {
-        background: linear-gradient(145deg, #A398FB, #7E74F1);
+        background: linear-gradient(145deg, #6B5EEB, #5346D9);
         color: #FFFFFF;
         box-shadow:
-            5px 8px 16px rgba(126, 116, 241, 0.32),
-            inset 0 3px 6px rgba(255, 255, 255, 0.5),
-            inset 0 -4px 8px rgba(72, 58, 185, 0.35);
+            5px 8px 16px rgba(83, 70, 217, 0.32),
+            inset 0 3px 6px rgba(255, 255, 255, 0.45),
+            inset 0 -4px 8px rgba(55, 42, 165, 0.35);
     }
 
     .clay-icon-blue {
-        background: linear-gradient(145deg, #9EC9FA, #74B1F7);
+        background: linear-gradient(145deg, #3B7BE8, #2563C9);
         color: #FFFFFF;
         box-shadow:
-            5px 8px 16px rgba(116, 177, 247, 0.32),
-            inset 0 3px 6px rgba(255, 255, 255, 0.5),
-            inset 0 -4px 8px rgba(48, 115, 200, 0.3);
+            5px 8px 16px rgba(37, 99, 201, 0.32),
+            inset 0 3px 6px rgba(255, 255, 255, 0.45),
+            inset 0 -4px 8px rgba(25, 72, 155, 0.32);
     }
 
     .clay-icon-peach {
-        background: linear-gradient(145deg, #F6B2A8, #EC9084);
+        background: linear-gradient(145deg, #D95547, #C24135);
         color: #FFFFFF;
         box-shadow:
-            5px 8px 16px rgba(236, 144, 132, 0.32),
-            inset 0 3px 6px rgba(255, 255, 255, 0.5),
-            inset 0 -4px 8px rgba(190, 82, 70, 0.3);
+            5px 8px 16px rgba(194, 65, 53, 0.32),
+            inset 0 3px 6px rgba(255, 255, 255, 0.42),
+            inset 0 -4px 8px rgba(145, 38, 28, 0.32);
     }
 
     .clay-icon-mint {
-        background: linear-gradient(145deg, #86E3B8, #58CE97);
+        background: linear-gradient(145deg, #229965, #187A4F);
         color: #FFFFFF;
         box-shadow:
-            5px 8px 16px rgba(88, 206, 151, 0.32),
-            inset 0 3px 6px rgba(255, 255, 255, 0.5),
-            inset 0 -4px 8px rgba(34, 139, 92, 0.3);
+            5px 8px 16px rgba(24, 122, 79, 0.32),
+            inset 0 3px 6px rgba(255, 255, 255, 0.42),
+            inset 0 -4px 8px rgba(15, 88, 56, 0.32);
     }
 
     .clay-avatar {
@@ -229,12 +229,12 @@
     }
 
     .clay-btn-primary {
-        background: linear-gradient(145deg, #8E84F7, #6D62E8) !important;
+        background: linear-gradient(145deg, #6255E6, #4D40CF) !important;
         color: #FFFFFF !important;
         box-shadow:
-            6px 10px 20px rgba(109, 98, 232, 0.34),
-            inset 0 3px 6px rgba(255, 255, 255, 0.45),
-            inset 0 -4px 8px rgba(68, 54, 178, 0.38) !important;
+            6px 10px 20px rgba(77, 64, 207, 0.34),
+            inset 0 3px 6px rgba(255, 255, 255, 0.4),
+            inset 0 -4px 8px rgba(48, 36, 148, 0.38) !important;
     }
 
     .clay-btn-primary:hover {

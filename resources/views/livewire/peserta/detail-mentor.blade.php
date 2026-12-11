@@ -78,9 +78,9 @@
                             </div>
                         @endif
                     @elseif($pengajuan->status === 'selesai')
-                        <div class="px-5 py-3 rounded-2xl bg-slate-100 text-slate-600 font-bold text-sm text-center">
-                            Selesai Bimbingan
-                        </div>
+                        <a wire:navigate href="{{ route('peserta.sertifikat', $pengajuan->id) }}" class="px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm text-center shadow transition">
+                            ✓ Selesai &bull; Lihat Sertifikat
+                        </a>
                     @endif
                 @else
                     @if($sisaKuota <= 0)

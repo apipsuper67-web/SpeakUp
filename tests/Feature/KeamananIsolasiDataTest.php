@@ -164,4 +164,51 @@ class KeamananIsolasiDataTest extends TestCase
         $response->assertHeader('X-Content-Type-Options', 'nosniff');
         $this->assertStringContainsString('no-store', (string) $response->headers->get('Cache-Control'));
     }
+
+    public function test_sertifikat_hanya_bisa_diakses_peserta_pemilik_yang_status_selesai(): void
+    {
+        $mentor = User::factory()->create(['role' => 'mentor', 'nama' => 'Coach Raka']);
+        ProfilMentor::create([
+            'user_id' => $mentor->id,
+            'bidang_keahlian' => 'Storytelling & Pitching',
+            'pengalaman_tahun' => 5,
+            'pendidikan' => 'S1 Komunikasi',
+            'kuota_maks' => 5,
+        ]);
+
+        $pesertaSelesai = User::factory()->create(['role' => 'peserta', 'nama' => 'Alya Putri']);
+        $pesertaAktif = User::factory()->create(['role' => 'peserta', 'nama' => 'Bima Sakti']);
+
+        $pengajuanSelesai = PengajuanMentor::create([
+            'peserta_id' => $pesertaSelesai->id,
+            'mentor_id' => $mentor->id,
+            'status' => 'selesai',
+            'tanggal_pengajuan' => now()->subWeeks(2),
+        ]);
+
+        $pengajuanAktif = PengajuanMentor::create([
+            'peserta_id' => $pesertaAktif->id,
+            'mentor_id' => $mentor->id,
+            'status' => 'aktif',
+            'tanggal_pengajuan' => now()->subDay(),
+        ]);
+
+        // Pemilik berstatus selesai dapat mengakses sertifikat dengan nama platform & mentor
+        $this->actingAs($pesertaSelesai)
+            ->get(route('peserta.sertifikat', $pengajuanSelesai->id))
+            ->assertStatus(200)
+            ->assertSee('SpeakUp')
+            ->assertSee('Alya Putri')
+            ->assertSee('Coach Raka');
+
+        // Peserta lain (IDOR) ditolak 403
+        $this->actingAs($pesertaAktif)
+            ->get(route('peserta.sertifikat', $pengajuanSelesai->id))
+            ->assertStatus(403);
+
+        // Pemilik yang masih status aktif (belum selesai) ditolak 403
+        $this->actingAs($pesertaAktif)
+            ->get(route('peserta.sertifikat', $pengajuanAktif->id))
+            ->assertStatus(403);
+    }
 }

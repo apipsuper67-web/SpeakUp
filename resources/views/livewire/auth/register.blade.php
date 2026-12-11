@@ -1,14 +1,14 @@
-<div class="min-h-screen flex items-center justify-center px-4 py-12">
+<main class="min-h-screen flex items-center justify-center px-4 py-12">
     <div class="max-w-md w-full clay-card p-8 sm:p-10 relative">
         <div class="text-center mb-7">
             <a href="{{ route('landing') }}" class="inline-flex items-center space-x-3 mb-4 group">
                 <div class="w-12 h-12 clay-icon clay-icon-white p-2">
-                    <img src="{{ asset('images/logo.jpg') }}" alt="Logo SpeakUp" class="w-full h-full rounded-lg object-contain">
+                    <img src="{{ asset('images/logo.jpg') }}" alt="Logo SpeakUp" width="40" height="40" class="w-full h-full rounded-lg object-contain">
                 </div>
-                <span class="text-3xl font-extrabold text-[#2D3142] tracking-tight">Speak<span class="text-[#7E74F1]">Up</span></span>
+                <span class="text-3xl font-extrabold text-[#2D3142] tracking-tight">Speak<span class="text-[#5346D9]">Up</span></span>
             </a>
-            <h2 class="text-2xl font-extrabold text-[#2D3142]">Buat Akun Baru</h2>
-            <p class="text-sm text-[#7B839E] mt-1">Gabung sekarang dan mulai perjalanan public speaking Anda</p>
+            <h1 class="text-2xl font-extrabold text-[#2D3142]">Buat Akun Baru</h1>
+            <p class="text-sm text-[#4B5268] mt-1">Gabung sekarang dan mulai perjalanan public speaking Anda</p>
         </div>
 
         <form wire:submit="register" class="space-y-4">
@@ -110,10 +110,10 @@
         </form>
 
         <div class="mt-6 pt-5 border-t border-[#E6EAF5] text-center">
-            <p class="text-xs text-[#7B839E]">
+            <p class="text-xs text-[#4B5268]">
                 Sudah memiliki akun? 
-                <a href="{{ route('login') }}" class="font-bold text-[#7E74F1] hover:text-[#5B4FD6] underline">Masuk di sini</a>
+                <a href="{{ route('login') }}" class="font-bold text-[#5346D9] hover:text-[#3E32B8] underline">Masuk di sini</a>
             </p>
         </div>
     </div>
-</div>
+</main>
