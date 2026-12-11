@@ -41,6 +41,7 @@ Route::middleware(['auth', 'role:peserta'])->prefix('peserta')->name('peserta.')
     Route::get('/hasil-latihan/{id}', \App\Livewire\Peserta\HasilLatihan::class)->name('hasil-latihan');
     Route::get('/riwayat', \App\Livewire\Peserta\Riwayat::class)->name('riwayat');
     Route::get('/progres', \App\Livewire\Peserta\Progres::class)->name('progres');
+    Route::get('/profil', \App\Livewire\Peserta\Profil::class)->name('profil');
     Route::get('/sertifikat/{pengajuan}', \App\Livewire\Peserta\Sertifikat::class)->name('sertifikat');
 });
 

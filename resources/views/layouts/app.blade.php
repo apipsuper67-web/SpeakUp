@@ -55,9 +55,9 @@
             </a>
 
             <!-- Circular Clay Avatar -->
-            <div class="w-10 h-10 clay-avatar flex items-center justify-center font-extrabold text-sm select-none">
+            <a wire:navigate href="{{ auth()->user()->isMentor() ? route('mentor.profil') : route('peserta.profil') }}" aria-label="Profil Saya" class="w-10 h-10 clay-avatar flex items-center justify-center font-extrabold text-sm select-none">
                 {{ strtoupper(substr(auth()->user()->nama, 0, 1)) }}
-            </div>
+            </a>
         </div>
     </header>
 
@@ -148,6 +148,11 @@
                                     <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/></svg>
                                     <span>Progres</span>
                                 </a>
+
+                                <a wire:navigate @click="sidebarOpen = false" href="{{ route('peserta.profil') }}" class="clay-sidebar-link flex items-center space-x-3 px-3.5 py-3 text-sm font-semibold {{ request()->routeIs('peserta.profil*') ? 'clay-nav-active' : 'text-[#5C647E]' }}">
+                                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975m11.963 0a9 9 0 10-11.963 0m11.963 0A8.966 8.966 0 0112 21a8.966 8.966 0 01-5.982-2.275M15 9.75a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                    <span>Profil Saya</span>
+                                </a>
                             @else
                                 <a wire:navigate @click="sidebarOpen = false" href="{{ route('mentor.dashboard') }}" class="clay-sidebar-link flex items-center space-x-3 px-3.5 py-3 text-sm font-semibold {{ request()->routeIs('mentor.dashboard') ? 'clay-nav-active' : 'text-[#5C647E]' }}">
                                     <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/></svg>
@@ -185,7 +190,7 @@
 
                 <!-- Sidebar Footer: User Profile & Logout -->
                 <div class="pt-4 mt-6 border-t border-[#E6EAF5] space-y-3">
-                    <div class="clay-card-sm p-3 flex items-center space-x-3">
+                    <a wire:navigate @click="sidebarOpen = false" href="{{ auth()->user()->isMentor() ? route('mentor.profil') : route('peserta.profil') }}" class="clay-card-sm p-3 flex items-center space-x-3">
                         <div class="w-10 h-10 clay-avatar flex items-center justify-center font-extrabold text-sm shrink-0">
                             {{ strtoupper(substr(auth()->user()->nama, 0, 1)) }}
                         </div>
@@ -193,7 +198,7 @@
                             <div class="text-xs font-extrabold text-[#2D3142] truncate">{{ auth()->user()->nama }}</div>
                             <div class="text-[10px] text-[#7B839E] truncate">{{ auth()->user()->email }}</div>
                         </div>
-                    </div>
+                    </a>
 
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
